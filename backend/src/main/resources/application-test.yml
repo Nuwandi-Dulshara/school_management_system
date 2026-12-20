@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_TEST_NAME:edusphere_test_db}
+    username: ${DB_USERNAME:edusphere_app}
+    password: ${DB_PASSWORD:}
+  flyway:
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_TEST_NAME:edusphere_test_db}
+    user: ${DB_MIGRATION_USERNAME:edusphere_migration}
+    password: ${DB_MIGRATION_PASSWORD:}
+    clean-disabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+edusphere:
+  security:
+    swagger-enabled: true
+  storage:
+    base-path: ./target/test-storage/uploads
+    temp-path: ./target/test-storage/temp
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [cid:%X{correlationId:-TEST}] %logger{36} - %msg%n"
+  level:
+    root: WARN
+    com.edusphere: INFO
+    org.flywaydb: INFO
+
