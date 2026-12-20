@@ -1,0 +1,28 @@
+import { ArrowLeft, ShieldOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+
+export function ForbiddenPage() {
+  const { t } = useTranslation();
+
+  return (
+    <div className="container flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-warning/15 text-warning">
+        <ShieldOff className="h-7 w-7" aria-hidden="true" />
+      </div>
+      <p className="font-mono text-sm font-semibold text-warning">{t('errors.403.code')}</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight">{t('errors.403.title')}</h1>
+      <p className="mt-3 max-w-md text-sm text-muted-foreground">{t('errors.403.description')}</p>
+      <div className="mt-6">
+        <Button asChild>
+          <Link to="/">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>{t('errors.backHome')}</span>
+          </Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
+

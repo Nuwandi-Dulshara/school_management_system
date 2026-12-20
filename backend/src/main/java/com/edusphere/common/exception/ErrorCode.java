@@ -1,0 +1,14 @@
+package com.edusphere.common.exception;
+
+public enum ErrorCode {
+    VALIDATION_ERROR,
+    MALFORMED_REQUEST,
+    RESOURCE_NOT_FOUND,
+    UNAUTHORIZED,
+    ACCESS_DENIED,
+    METHOD_NOT_ALLOWED,
+    STORAGE_ERROR,
+    SERVICE_UNAVAILABLE,
+    INTERNAL_SERVER_ERROR
+}
+

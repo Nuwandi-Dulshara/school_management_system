@@ -1,0 +1,184 @@
+{
+  "brand": {
+    "name": "EduSphere ERP",
+    "tagline": "Enterprise School Management Platform",
+    "schoolPlaceholder": "National Model College"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "academics": "Academics",
+    "admissions": "Admissions",
+    "news": "News",
+    "events": "Events",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "login": "Portal Login",
+    "layoutPreview": "Dashboard Shell Preview",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "controls": {
+    "theme": {
+      "label": "Switch theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "label": "Select language",
+      "en": "English",
+      "si": "සිංහල",
+      "ta": "தமிழ்"
+    }
+  },
+  "home": {
+    "badge": "Phase 01 Foundation Active",
+    "heroTitle": "Unified Enterprise School Management for Modern Education",
+    "heroSubtitle": "EduSphere connects administration, academics, finance, learning, and parent-student engagement within a secure, trilingual modular platform designed for Sri Lankan and international institutions.",
+    "exploreAcademics": "Explore Academics",
+    "portalLogin": "Access School Portal",
+    "previewDashboardShell": "Preview Dashboard Layout (Dev)",
+    "statusSectionTitle": "Live System Connectivity",
+    "statusSectionSubtitle": "Real-time verification against the Spring Boot REST API and MariaDB persistence layer.",
+    "pillarsTitle": "Enterprise Foundation Pillars",
+    "pillarsSubtitle": "Engineered on a clean Modular Monolith architecture with strict security, schema governance, and trilingual accessibility.",
+    "pillars": {
+      "architecture": {
+        "title": "Modular Monolith Architecture",
+        "description": "35 isolated domain modules spanning Academics, Admissions, LMS, Finance, HR, Operations, and Governance."
+      },
+      "security": {
+        "title": "Zero-Trust Security Defaults",
+        "description": "Deny-by-default Spring Security, least-privilege MariaDB accounts, Flyway-validated schemas, and request correlation tracing."
+      },
+      "localization": {
+        "title": "Trilingual & Regional Ready",
+        "description": "Native English, Sinhala, and Tamil support with Asia/Colombo timezone, LKR currency, and Grade 1–13 academic configurability."
+      }
+    }
+  },
+  "status": {
+    "title": "Backend API Status",
+    "checking": "Verifying backend connectivity...",
+    "operational": "Operational",
+    "unreachable": "Backend Unreachable",
+    "application": "Application",
+    "version": "Version",
+    "serviceState": "Service State",
+    "serverTime": "Last Checked (Asia/Colombo)",
+    "retry": "Retry Check",
+    "errorHint": "Ensure the Spring Boot server (port 8080) and XAMPP MariaDB (port 3306) are running."
+  },
+  "regional": {
+    "title": "Regional & Academic Configuration Defaults",
+    "subtitle": "Configurable institutional baseline prepared for Sri Lankan schools without hardcoding academic rules.",
+    "timezone": "Default Timezone",
+    "currency": "Default Currency",
+    "dateFormat": "Display Date Format",
+    "grades": "Supported Grade Span",
+    "gradesValue": "Grade 1 – Grade 13",
+    "levels": {
+      "primary": "Primary Education",
+      "secondary": "Junior Secondary Education",
+      "gceOl": "G.C.E. Ordinary Level (O/L)",
+      "gceAl": "G.C.E. Advanced Level (A/L)"
+    }
+  },
+  "placeholder": {
+    "notImplementedBadge": "Scheduled for Future Phase",
+    "publicPhaseBadge": "Scheduled for Phase 03 – Public Website & CMS",
+    "authPhaseBadge": "Scheduled for Phase 02 – Authentication & RBAC",
+    "dashboardPhaseBadge": "Scheduled for Phase 04+ – Role Dashboards & ERP Modules",
+    "description": "This route is registered as part of the Phase 01 architectural foundation. No mock data or simulated business workflows are active.",
+    "backHome": "Return to Homepage"
+  },
+  "auth": {
+    "loginTitle": "EduSphere Portal Sign-In",
+    "loginSubtitle": "Authentication, JWT session management, and Role-Based Access Control (RBAC) are scheduled for Phase 02.",
+    "securityNoticeTitle": "Phase 01 Security Baseline Active",
+    "securityNoticeBody": "No fake login sessions or hardcoded administrator accounts exist in Phase 01. Protected API endpoints deny unauthenticated requests by default."
+  },
+  "dashboard": {
+    "devPreviewBanner": "Development Layout Shell Preview Only — No authenticated user session or sensitive school data is loaded.",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "notifications": "Notifications (Phase 04+)",
+    "profileGuest": "Unauthenticated Preview",
+    "shellTitle": "Enterprise ERP Dashboard Layout Foundation",
+    "shellDescription": "Reusable responsive dashboard shell with collapsible domain navigation, breadcrumbs, theme toggle, and trilingual switcher ready for Phase 02 authentication and Phase 04 role dashboards.",
+    "groups": {
+      "core": "Institution & Governance",
+      "academics": "Academics & Learning",
+      "people": "Students, Staff & HR",
+      "finance": "Finance & Payroll",
+      "operations": "Campus Operations",
+      "engagement": "Welfare & Communication",
+      "intelligence": "CMS, AI & Analytics"
+    },
+    "modules": {
+      "overview": "Overview Shell",
+      "school": "Schools & Branches",
+      "identity": "Identity & Access",
+      "academic": "Academic Structure",
+      "admission": "Admissions",
+      "student": "Students",
+      "teacher": "Teachers",
+      "attendance": "Attendance",
+      "timetable": "Timetable",
+      "examination": "Examinations",
+      "learning": "LMS & Courses",
+      "finance": "Fee & Finance",
+      "hr": "Human Resources",
+      "payroll": "Payroll",
+      "library": "Library",
+      "transport": "Transport",
+      "hostel": "Hostel",
+      "inventory": "Inventory & Assets",
+      "canteen": "Canteen",
+      "medical": "Medical & Sickbay",
+      "discipline": "Discipline",
+      "counseling": "Counseling",
+      "sports": "Sports & Clubs",
+      "event": "Events Calendar",
+      "communication": "Communications",
+      "notification": "Notifications",
+      "visitor": "Visitor Gate Pass",
+      "document": "Documents & Certificates",
+      "alumni": "Alumni Network",
+      "helpdesk": "Helpdesk",
+      "cms": "Public Website CMS",
+      "ai": "AI Insights",
+      "reporting": "Reports & Analytics",
+      "audit": "Audit Trail",
+      "system": "System Settings",
+      "backup": "Backup & Recovery"
+    }
+  },
+  "errors": {
+    "backHome": "Back to Home",
+    "tryAgain": "Try Again",
+    "403": {
+      "code": "403",
+      "title": "Access Restricted",
+      "description": "You do not have permission to view this protected resource. Sign-in and role authorization will be enabled in Phase 02."
+    },
+    "404": {
+      "code": "404",
+      "title": "Page Not Found",
+      "description": "The page you requested does not exist or has been moved."
+    },
+    "500": {
+      "code": "500",
+      "title": "Unexpected System Error",
+      "description": "An unexpected error occurred while processing your request. Please try again or contact your school administrator with the correlation ID."
+    }
+  },
+  "footer": {
+    "description": "Enterprise modular School Management ERP built with Spring Boot, React, TypeScript, and MariaDB.",
+    "quickLinks": "Public Navigation",
+    "systemLinks": "System Diagnostics",
+    "copyright": "© {{year}} EduSphere ERP. Phase 01 Architecture Foundation."
+  }
+}
+

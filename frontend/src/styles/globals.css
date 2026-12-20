@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* EduSphere Official Enterprise Design Tokens (Light Mode) */
+    --edusphere-primary-hex: #2563eb;
+    --edusphere-secondary-hex: #0f172a;
+    --edusphere-accent-hex: #14b8a6;
+    --edusphere-success-hex: #16a34a;
+    --edusphere-warning-hex: #f59e0b;
+    --edusphere-error-hex: #dc2626;
+    --edusphere-bg-light-hex: #f8fafc;
+    --edusphere-bg-dark-hex: #0f172a;
+
+    /* Light Background: #F8FAFC */
+    --background: 210 40% 98%;
+    /* Foreground: #0F172A */
+    --foreground: 222.2 47.4% 11.2%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+
+    /* Primary: #2563EB */
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary: #0F172A */
+    --secondary: 222.2 47.4% 11.2%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Accent: #14B8A6 */
+    --accent: 173.4 80.4% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Success: #16A34A */
+    --success: 142.1 76.2% 36.3%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning: #F59E0B */
+    --warning: 37.7 92.1% 50.2%;
+    --warning-foreground: 222.2 47.4% 11.2%;
+
+    /* Error / Destructive: #DC2626 */
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --muted: 210 40% 94%;
+    --muted-foreground: 215.4 16.3% 40%;
+
+    --border: 214.3 31.8% 88%;
+    --input: 214.3 31.8% 88%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* Dark Background: #0F172A */
+    --background: 222.2 47.4% 11.2%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 47.4% 14.5%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 47.4% 14.5%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary: #2563EB (slightly lifted for AA contrast on dark surfaces) */
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    /* Accent: #14B8A6 */
+    --accent: 173.4 80.4% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Success: #16A34A */
+    --success: 142.1 70.6% 45.3%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning: #F59E0B */
+    --warning: 37.7 92.1% 50.2%;
+    --warning-foreground: 222.2 47.4% 11.2%;
+
+    /* Error: #DC2626 */
+    --destructive: 0 72.2% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 18%;
+    --muted-foreground: 215 20.2% 70%;
+
+    --border: 217.2 32.6% 22%;
+    --input: 217.2 32.6% 22%;
+    --ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+

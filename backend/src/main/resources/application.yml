@@ -1,0 +1,107 @@
+spring:
+  application:
+    name: EduSphere
+  profiles:
+    active: ${APP_ENV:dev}
+  datasource:
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:edusphere_db}
+    username: ${DB_USERNAME:edusphere_app}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      pool-name: EduSphereHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 15000
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:edusphere_db}
+    user: ${DB_MIGRATION_USERNAME:edusphere_migration}
+    password: ${DB_MIGRATION_PASSWORD:}
+    clean-disabled: true
+    validate-on-migrate: true
+    baseline-on-migrate: false
+  jpa:
+    open-in-view: false
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  error:
+    whitelabel:
+      enabled: false
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: false
+
+edusphere:
+  version: 0.1.0
+  api-prefix: /api/v1
+  regional:
+    timezone: ${APP_TIMEZONE:Asia/Colombo}
+    default-language: ${APP_DEFAULT_LANGUAGE:en}
+    default-currency: ${APP_DEFAULT_CURRENCY:LKR}
+    display-date-format: DD/MM/YYYY
+    supported-languages:
+      - en
+      - si
+      - ta
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  storage:
+    base-path: ${STORAGE_PATH:./storage/uploads}
+    temp-path: ${STORAGE_TEMP_PATH:./storage/temp}
+    max-file-size-bytes: 10485760
+    allowed-extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - pdf
+      - docx
+      - xlsx
+      - csv
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+  security:
+    swagger-enabled: false
+

@@ -1,0 +1,49 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+set -e
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+PROPS_FILE="$SCRIPT_DIR/.mvn/wrapper/maven-wrapper.properties"
+DIST_URL="$(sed -n 's/^distributionUrl=//p' "$PROPS_FILE" | sed 's/\\:/:/g' | tr -d '\r')"
+ZIP_NAME="$(basename "$DIST_URL")"
+DIST_NAME="${ZIP_NAME%.zip}"
+M2_HOME_DIR="${MAVEN_USER_HOME:-$HOME/.m2}"
+DISTS_DIR="$M2_HOME_DIR/wrapper/dists/$DIST_NAME"
+
+MVN_BIN=""
+if [ -d "$DISTS_DIR" ]; then
+  MVN_BIN="$(find "$DISTS_DIR" -name mvn -type f 2>/dev/null | head -n 1 || true)"
+fi
+
+if [ -z "$MVN_BIN" ]; then
+  TARGET_DIR="$DISTS_DIR/default"
+  mkdir -p "$TARGET_DIR"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$DIST_URL" -o "$TARGET_DIR/$ZIP_NAME"
+  else
+    wget -q "$DIST_URL" -O "$TARGET_DIR/$ZIP_NAME"
+  fi
+  unzip -q -o "$TARGET_DIR/$ZIP_NAME" -d "$TARGET_DIR"
+  MVN_BIN="$(find "$TARGET_DIR" -name mvn -type f | head -n 1)"
+  chmod +x "$MVN_BIN"
+fi
+
+exec "$MVN_BIN" "$@"
+
