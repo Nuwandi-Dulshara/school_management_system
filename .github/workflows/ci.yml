@@ -41,8 +41,12 @@ jobs:
 
       - name: Provision CI least-privilege MariaDB users
         run: |
-          sudo apt-get update && sudo apt-get install -y mariadb-client
-          mariadb -h 127.0.0.1 -P 3306 -u root -pci_root_password <<'SQL'
+          MARIADB_CONTAINER="$(docker ps --filter "publish=3306" --format "{{.ID}}" | head -n 1)"
+          if [ -z "$MARIADB_CONTAINER" ]; then
+            echo "MariaDB service container not found"
+            exit 1
+          fi
+          docker exec -i "$MARIADB_CONTAINER" mariadb -u root -pci_root_password <<'SQL'
             CREATE DATABASE IF NOT EXISTS edusphere_test_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
             CREATE USER IF NOT EXISTS 'edusphere_migration'@'%' IDENTIFIED BY 'ci_mig_pwd';
             GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, REFERENCES, DROP, LOCK TABLES ON edusphere_test_db.* TO 'edusphere_migration'@'%';

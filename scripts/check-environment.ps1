@@ -27,15 +27,17 @@ if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe"))) {
   $javaExe = Join-Path $env:JAVA_HOME "bin\java.exe"
 } elseif (Get-Command java -ErrorAction SilentlyContinue) {
   $javaExe = (Get-Command java).Source
+} elseif (Test-Path "D:\softwares\intellij\IntelliJ IDEA 2026.3.2\jbr\bin\java.exe") {
+  $javaExe = "D:\softwares\intellij\IntelliJ IDEA 2026.3.2\jbr\bin\java.exe"
 }
 
 if ($javaExe) {
   $javaVerOut = & $javaExe -version 2>&1 | Out-String
   $firstLine = ($javaVerOut -split "`r?`n")[0].Trim()
-  $isJava21 = $javaVerOut -match '\"21(\.|\")' -or $javaVerOut -match ' 21(\.| )'
-  Write-CheckResult "Java 21 (JDK)" $isJava21 "$firstLine ($javaExe)"
+  $isJava21Plus = $javaVerOut -match '\"(2[1-9])(\.|\")' -or $javaVerOut -match ' (2[1-9])(\.| )'
+  Write-CheckResult "Java 21+ (JDK)" $isJava21Plus "$firstLine ($javaExe)"
 } else {
-  Write-CheckResult "Java 21 (JDK)" $false "Java 21 not found. Install JDK 21 and set JAVA_HOME."
+  Write-CheckResult "Java 21+ (JDK)" $false "JDK 21+ not found. Install JDK 21 and set JAVA_HOME."
 }
 
 # 2. Node.js Check

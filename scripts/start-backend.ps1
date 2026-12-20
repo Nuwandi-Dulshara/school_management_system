@@ -33,14 +33,24 @@ if (-not ($loadedRoot -or $loadedBackend)) {
   Write-Warning "No .env file found in workspace root or backend/. Relying on current shell environment variables."
 }
 
-# Validate Java 21
+# Validate Java (JDK 21 preferred; falls back to local OpenJDK if JAVA_HOME is missing)
 if (-not $env:JAVA_HOME -or -not (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe"))) {
-  if (Test-Path "C:\Program Files\Java") {
-    $candidate = Get-ChildItem "C:\Program Files\Java" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "jdk-21*" } | Select-Object -First 1
-    if ($candidate) {
-      $env:JAVA_HOME = $candidate.FullName
-      $env:PATH = "$($candidate.FullName)\bin;$env:PATH"
+  $searchRoots = @("C:\Program Files\Java", "D:\softwares")
+  foreach ($root in $searchRoots) {
+    if (Test-Path $root) {
+      $candidate = Get-ChildItem $root -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -like "jdk-21*" } | Select-Object -First 1
+      if ($candidate -and (Test-Path (Join-Path $candidate.FullName "bin\java.exe"))) {
+        $env:JAVA_HOME = $candidate.FullName
+        break
+      }
     }
+  }
+  if ((-not $env:JAVA_HOME -or -not (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe"))) -and (Test-Path "D:\softwares\intellij\IntelliJ IDEA 2026.3.2\jbr\bin\java.exe")) {
+    Write-Warning "JDK 21 not found at JAVA_HOME; using bundled OpenJDK at 'D:\softwares\intellij\IntelliJ IDEA 2026.3.2\jbr' (compiles --release 21)."
+    $env:JAVA_HOME = "D:\softwares\intellij\IntelliJ IDEA 2026.3.2\jbr"
+  }
+  if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin\java.exe"))) {
+    $env:PATH = "$($env:JAVA_HOME)\bin;$env:PATH"
   }
 }
 
